@@ -3,7 +3,8 @@
 Se evaluarán los resultados de aprendizaje trabajados durante el curso mediante una solución completa al problema propuesto: estructura de programa, control de flujo, colecciones, orientación a objetos, herencia, entrada/salida de ficheros y, cuando corresponda, persistencia en base de datos.
 
 ---
-*Alumno*: [Nombre del alumno]
+*Alumno*: [Nombre del alumno]   
+
 *Resultados de aprendizaje a recuperar*: [RAX, RAY, RAZ, ...]
 ---
 
@@ -29,8 +30,8 @@ mv <origen> <destino>
 
 La entrada constará de 3 líneas:
 
-- El nombre del lugar visitado en el viaje. Siempre será una palabra.
-- Una lista de los archivos de fotos provenientes de las cámaras del smartphone, separados por un espacio.
+- El nombre del lugar visitado en el viaje. Siempre será una palabra.   
+- Una lista de los archivos de fotos provenientes de las cámaras del smartphone, separados por un espacio.   
 - Una lista de los archivos de fotos provenientes de la cámara réflex, separados por un espacio.
 
 ### Salida
@@ -59,9 +60,9 @@ El programa debe ejecutarse desde consola, recibiendo como argumento el fichero 
 
 Durante la ejecución debe mostrar por consola:
 
-- Si se ha producido algún error al procesar el archivo.
-- Cualquier error de formato detectado en el contenido del archivo.
-- Un resumen con el número de fotos procesadas de ambos tipos.
+- Si se ha producido algún error al procesar el archivo.   
+- Cualquier error de formato detectado en el contenido del archivo.   
+- Un resumen con el número de fotos procesadas de ambos tipos.   
 
 El resumen debe indicar cuántas fotos se han leído, cuántas son correctas y cuántas tienen errores. Por ejemplo:
 
