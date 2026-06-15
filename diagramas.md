@@ -136,12 +136,22 @@ sequenceDiagram
 
     Usuario->>Main: Ejecuta programa
     Main->>ArgumentParser: parse(args)
-    ArgumentParser-->>Main: Resultado de validación
-    Main->>App: run(inputPath)
-    App->>Reader: read(inputPath)
-    Reader-->>App: Datos o error
-    App->>Console: Mostrar errores de formato
-    App->>Console: Mostrar fotos leídas, correctas y errores
+    alt Argumentos inválidos
+        ArgumentParser-->>Main: Error de uso
+        Main->>Console: Mostrar uso correcto
+    else Argumentos válidos
+        ArgumentParser-->>Main: inputPath validado
+        Main->>App: run(inputPath)
+        App->>Reader: read(inputPath)
+        alt Error de lectura o formato general
+            Reader-->>App: Error
+            App->>Console: Mostrar error
+        else Fichero leído
+            Reader-->>App: TripInput
+            App->>Console: Mostrar errores de formato de fotos
+            App->>Console: Mostrar fotos leídas, correctas y errores
+        end
+    end
 ```
 
 ## Diagrama de clases de la extensión de base de datos
@@ -157,12 +167,12 @@ classDiagram
 
     class ProcessingSummaryService {
         -processingSummaryDao: ProcessingSummaryDao
-        +saveSummary(place: String, correctPhotos: Int)
+        +saveSummary(place: String, processedPhotos: Int)
     }
 
     class ProcessingSummary {
         +place: String
-        +correctPhotos: Int
+        +processedPhotos: Int
     }
 
     class ProcessingSummaryDao {
@@ -219,7 +229,7 @@ sequenceDiagram
     participant Statement
     participant BD
 
-    App->>Service: saveSummary(place, correctPhotos)
+    App->>Service: saveSummary(place, processedPhotos)
     Service->>Service: Crear ProcessingSummary
     Service->>JdbcDao: insert(summary)
     JdbcDao->>Factory: getConnection()
@@ -227,9 +237,9 @@ sequenceDiagram
     JdbcDao->>Connection: prepareStatement(sql)
     Connection-->>JdbcDao: PreparedStatement
     JdbcDao->>Statement: setString(1, place)
-    JdbcDao->>Statement: setInt(2, correctPhotos)
+    JdbcDao->>Statement: setInt(2, processedPhotos)
     JdbcDao->>Statement: executeUpdate()
-    Statement->>BD: INSERT resumen
+    Statement->>BD: INSERT resumen_procesamiento(lugar, procesadas)
     BD-->>Statement: Filas insertadas
     JdbcDao-->>Service: Inserción completada
     Service-->>App: Resumen guardado

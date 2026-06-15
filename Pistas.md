@@ -104,6 +104,37 @@ src/main/kotlin/
         └── ProcessingSummaryService.kt
 ```
 
+Si no tienes que recuperar RA9, puedes omitir el paquete `database` y la clase `ProcessingSummaryService`.
+
+## Ampliación RA9
+
+Esta parte solo debes hacerla si tienes que recuperar RA9. Después de procesar el fichero y generar el script, tu aplicación debe guardar en base de datos un resumen con el lugar y el número de fotos correctas.
+
+La tabla mínima es `resumen_procesamiento`:
+
+```sql
+CREATE TABLE resumen_procesamiento (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lugar VARCHAR(100) NOT NULL,
+    procesadas INTEGER NOT NULL
+);
+```
+
+Solo tienes que implementar el alta del CRUD:
+
+```sql
+INSERT INTO resumen_procesamiento (lugar, procesadas)
+VALUES ('Paris', 10);
+```
+
+Para mantener la solución orientada a objetos, separa esta parte en un servicio y un DAO:
+
+- `ProcessingSummary`: modelo con el lugar y el número de fotos correctas.
+- `ProcessingSummaryService`: crea el resumen después del procesamiento.
+- `ProcessingSummaryDao`: interfaz con la operación `insert`.
+- `JdbcProcessingSummaryDao`: implementación JDBC del `insert`.
+- `DatabaseConnectionFactory`: clase que crea la conexión con la base de datos.
+
 ## Criterios que debes cumplir
 
 - Tu programa debe ejecutarse pasando el fichero de entrada por argumentos.
@@ -112,5 +143,6 @@ src/main/kotlin/
 - Debes separar la lectura del fichero y la escritura del script en clases diferentes.
 - Debe existir una jerarquía de clases para representar los tipos de foto.
 - El código que ordena y genera comandos debe trabajar contra la superclase `PhotoFile`.
+- Si recuperas RA9, la inserción en base de datos debe quedar separada en un servicio y un DAO.
 - No debes resolver todo el problema dentro de `main`.
 - No debes mezclar lectura de fichero, parseo de nombres, ordenación y escritura en una única clase.

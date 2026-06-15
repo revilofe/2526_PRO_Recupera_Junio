@@ -82,7 +82,7 @@ La salida por consola podría ser:
 ```text
 Procesadas las fotos de Paris:
 No se han detectado errores de formato.
-Reflex:
+Réflex:
 =======
 Fotos leídas: 2
 Correctas:    2
@@ -145,7 +145,7 @@ Para probar la práctica se utilizarán los archivos `.in` que hay en el directo
 
 ## 4. Evaluación
 
-Se evaluarán los siguientes resultados de aprendizaje: RA1, RA2, RA3, RA4, RA5, RA6, RA7, y RA9.
+Se evaluarán los siguientes resultados de aprendizaje: RA1, RA2, RA3, RA4, RA5, RA6 y RA7. También se evaluará RA9 cuando el alumno o alumna tenga que recuperarlo.
 
 Además del programa, debes responder las preguntas del documento [Preguntas.md](./Preguntas.md). Estas preguntas forman parte de la evaluación y sirven para justificar las decisiones tomadas en tu solución.
 
@@ -154,7 +154,7 @@ Además del programa, debes responder las preguntas del documento [Preguntas.md]
 - Se entrega la URL al repositorio en el tiempo establecido, con el código fuente y los archivos de ejemplo.
 - El repositorio debe contener un `README.md` con la información solicitada en este documento.
 - El repositorio debe contener un archivo `Preguntas.md` con las respuestas a las preguntas planteadas (Solo los resultados de aprendizaje que recuperas).
-- El programa debe compilar y ejecutarse correctamente, y debe incluir un fichero `build.gradle` para compilarlo.
+- El programa debe compilar y ejecutarse correctamente, y debe incluir un fichero `build.gradle.kts` para compilarlo.
 
 ## 6. Más información
 
