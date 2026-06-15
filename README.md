@@ -3,9 +3,10 @@
 Se evaluarán los resultados de aprendizaje trabajados durante el curso mediante una solución completa al problema propuesto: estructura de programa, control de flujo, colecciones, orientación a objetos, herencia, entrada/salida de ficheros y, cuando corresponda, persistencia en base de datos.
 
 ---
-*Alumno*: [Nombre del alumno]   
 
-*Resultados de aprendizaje a recuperar*: [RAX, RAY, RAZ, ...]
+- **Alumno**: [Nombre del alumno]      
+- **Resultados de aprendizaje a recuperar**: [RAX, RAY, RAZ, ...]
+
 ---
 
 ## 1. Descripción del problema
