@@ -1,20 +1,55 @@
 package org.iesra.app
 
 import java.nio.file.Path
+import org.iesra.io.InputFileReader
+import org.iesra.io.ScriptWriter
+import org.iesra.model.PhotoTypeStats
+import org.iesra.model.ProcessingResult
+import org.iesra.service.PhotoProcessor
 
 class PhotoRenamerApp {
 
+    private val inputFileReader = InputFileReader()
+    private val photoProcessor = PhotoProcessor()
+    private val scriptWriter = ScriptWriter()
+
     fun run(inputPath: Path) {
-        // Leer el fichero de entrada ya validado por ArgumentParser.
+        val input = inputFileReader.read(inputPath)
+        val result = photoProcessor.process(input)
+        val scriptPath = scriptWriter.write(inputPath, input.place, result.commands)
 
-        // Validar el formato general del fichero y construir el objeto TripInput.
+        printSummary(
+            place = input.place,
+            scriptName = scriptPath.fileName.toString(),
+            result = result
+        )
+    }
 
-        // Procesar las fotos validas y generar el resultado con comandos y estadisticas.
+    private fun printSummary(
+        place: String,
+        scriptName: String,
+        result: ProcessingResult
+    ) {
+        println("Procesadas las fotos de $place:")
 
-        // Escribir el script <lugar>.sh con los comandos mv generados.
+        if (result.errors.isEmpty()) {
+            println("No se han detectado errores de formato.")
+        } else {
+            println("Errores de formato detectados:")
+            result.errors.forEach { error -> println(error.toConsoleLine()) }
+        }
 
-        // Mostrar por consola el resumen de fotos leidas, correctas y erroneas.
+        printStats("Réflex", result.reflexStats)
+        printStats("Smartphone", result.smartphoneStats)
 
-        // Si aplica la ampliacion de base de datos, guardar el resumen del procesamiento.
+        println("Generado el script $scriptName con ${result.totalCorrectPhotos} comandos mv.")
+    }
+
+    private fun printStats(title: String, stats: PhotoTypeStats) {
+        println(title + ":")
+        println("=".repeat(title.length + 1))
+        println("Fotos leídas: ${stats.read}")
+        println("Correctas:    ${stats.correct}")
+        println("Errores:      ${stats.errors}")
     }
 }
